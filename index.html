@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMS Mini | Gelombang, Bunyi, dan Cahaya</title>
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --surface: rgba(255,255,255,0.9);
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --accent: #f97316;
+      --cyan: #06b6d4;
+      --green: #16a34a;
+      --red: #dc2626;
+      --yellow: #facc15;
+      --border: #dbe4f0;
+      --shadow: 0 18px 45px rgba(15,23,42,0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, #bfdbfe 0, transparent 35%),
+        radial-gradient(circle at top right, #fed7aa 0, transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    body.dark {
+      --bg: #020617;
+      --surface: rgba(15,23,42,0.92);
+      --card: #0f172a;
+      --text: #e5edf7;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --shadow: 0 18px 45px rgba(0,0,0,0.35);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 22px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand small { color: var(--muted); }
+
+    .profile {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: white;
+      padding: 16px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .profile p { margin: 4px 0; }
+
+    .progress-wrap {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.28);
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: white;
+      transition: 0.4s;
+    }
+
+    nav a, .side-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      margin: 6px 0;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    nav a:hover, .side-button:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    body.dark nav a:hover, body.dark .side-button:hover {
+      background: #1e293b;
+      color: #93c5fd;
+    }
+
+    main {
+      padding: 26px;
+      max-width: 1250px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+      color: white;
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      right: -90px;
+      bottom: -120px;
+      background: rgba(255,255,255,0.18);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.05;
+    }
+
+    .hero-card p { max-width: 760px; font-size: 1.05rem; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      border: none;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      color: white;
+      background: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .btn.orange { background: var(--accent); }
+    .btn.green { background: var(--green); }
+
+    .stat-card, section, .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card { padding: 20px; }
+    .stat-card h3 { margin: 0; font-size: 2rem; color: var(--primary); }
+    .stat-card p { margin: 4px 0 0; color: var(--muted); }
+
+    section {
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h2, h3 { margin-top: 0; }
+    h2 { color: var(--primary); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      transition: 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 35px rgba(37,99,235,0.15);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    body.dark .badge { background: #1e3a8a; color: #bfdbfe; }
+
+    .formula {
+      background: #eff6ff;
+      color: #0f172a;
+      border-left: 5px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: Consolas, 'Courier New', monospace;
+      overflow-x: auto;
+      font-weight: 700;
+    }
+
+    body.dark .formula { background: #172554; color: #dbeafe; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tab.active { background: var(--primary); color: white; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    canvas {
+      width: 100%;
+      height: 310px;
+      border-radius: 20px;
+      background: #020617;
+      border: 1px solid #334155;
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    input[type="range"], input[type="number"], select {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .mission {
+      border-left: 6px solid var(--accent);
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .option {
+      display: block;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: rgba(148,163,184,0.08);
+    }
+
+    .option:hover { border-color: var(--primary); }
+    .feedback { font-weight: 800; margin-top: 8px; }
+    .correct { color: var(--green); }
+    .wrong { color: var(--red); }
+
+    .certificate {
+      text-align: center;
+      border: 5px double var(--primary);
+      padding: 30px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(219,234,254,0.7), rgba(255,247,237,0.8));
+      color: #0f172a;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #0f172a;
+      color: white;
+      padding: 13px 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.3s;
+      z-index: 99;
+      max-width: 330px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      aside {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero { grid-template-columns: 1fr; }
+      main { padding: 16px; }
+    }
+
+    @media print {
+      aside, .hero-actions, .toolbar, .tabs, button, nav { display: none !important; }
+      .app { display: block; }
+      section, .certificate { box-shadow: none; break-inside: avoid; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="logo">≈</div>
+        <div>
+          <h1>LMS Mini Fisika</h1>
+          <small>Gelombang, Bunyi, Cahaya</small>
+        </div>
+      </div>
+
+      <div class="profile">
+        <p><b>Halo, Siswa Hebat!</b></p>
+        <p>Target: paham konsep + mampu menyelesaikan soal.</p>
+        <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
+        <p><span id="progressText">0%</span> selesai</p>
+      </div>
+
+      <nav>
+        <a href="#dashboard">🏠 Dashboard</a>
+        <a href="#tujuan">🎯 Tujuan</a>
+        <a href="#modul">📚 Modul</a>
+        <a href="#simulasi">🧪 Simulasi</a>
+        <a href="#misi">🚀 Misi</a>
+        <a href="#latihan">📝 Latihan</a>
+        <a href="#kuis">🏆 Kuis Akhir</a>
+        <a href="#sertifikat">🎓 Sertifikat</a>
+      </nav>
+
+      <button class="side-button" onclick="toggleDarkMode()">🌙 Mode Gelap/Terang</button>
+      <button class="side-button" onclick="resetProgress()">🔄 Reset Progress</button>
+    </aside>
+
+    <main>
+      <section id="dashboard" class="hero">
+        <div class="hero-card">
+          <span class="badge">20 JP • Fisika Kelas XI</span>
+          <h2>Gelombang, Bunyi, dan Cahaya</h2>
+          <p>
+            Web pembelajaran interaktif dengan materi, simulasi, misi eksperimen,
+            latihan soal, pembahasan, kuis otomatis, dan sertifikat sederhana.
+          </p>
+          <div class="hero-actions">
+            <a class="btn orange" href="#modul">Mulai Belajar</a>
+            <a class="btn secondary" href="#simulasi">Coba Simulasi</a>
+            <button class="btn green" onclick="markDone('orientasi')">Tandai Orientasi Selesai</button>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="stat-card">
+            <h3>8</h3>
+            <p>Tujuan pembelajaran</p>
+          </div>
+          <div class="stat-card">
+            <h3>4</h3>
+            <p>Simulasi utama</p>
+          </div>
+          <div class="stat-card">
+            <h3>10</h3>
+            <p>Latihan + kuis</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="scoreMini">0</h3>
+            <p>Skor kuis akhir</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tujuan">
+        <div class="section-title">
+          <h2>🎯 Tujuan Pembelajaran</h2>
+          <button class="btn" onclick="markDone('tujuan')">Saya Paham Tujuan</button>
+        </div>
+        <div class="grid">
+          <div class="module-card">11.5.1 Menentukan persamaan cepat rambat gelombang bunyi.</div>
+          <div class="module-card">11.5.2 Menerapkan persamaan efek Doppler.</div>
+          <div class="module-card">11.5.3 Menentukan frekuensi pada dawai dan pipa organa.</div>
+          <div class="module-card">11.5.4 Menentukan hubungan panjang kolom udara dan panjang gelombang pada resonansi.</div>
+          <div class="module-card">11.5.5 Menentukan layangan, intensitas, dan taraf intensitas bunyi.</div>
+          <div class="module-card">11.5.6 Menjelaskan spektrum cahaya pada penguraian cahaya.</div>
+          <div class="module-card">11.5.7 Menerapkan difraksi, interferensi, dan polarisasi cahaya.</div>
+          <div class="module-card">11.5.8 Menerapkan bunyi dan cahaya pada teknologi.</div>
+        </div>
+      </section>
+
+      <section id="modul">
+        <div class="section-title">
+          <h2>📚 Modul Pembelajaran</h2>
+          <button class="btn" onclick="markDone('modul')">Tandai Modul Selesai</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" onclick="openTab(event,'gelombang')">Gelombang</button>
+          <button class="tab" onclick="openTab(event,'bunyi')">Bunyi</button>
+          <button class="tab" onclick="openTab(event,'dawai')">Dawai & Pipa</button>
+          <button class="tab" onclick="openTab(event,'cahaya')">Cahaya</button>
+          <button class="tab" onclick="openTab(event,'teknologi')">Teknologi</button>
+        </div>
+
+        <div id="gelombang" class="tab-content active">
+          <h3>Gelombang dan Beda Fase</h3>
+          <p>Gelombang adalah getaran yang merambat dan membawa energi dari satu tempat ke tempat lain tanpa memindahkan materi secara permanen. Contohnya, ketika tali digetarkan, bentuk gelombangnya bergerak sepanjang tali, tetapi partikel tali hanya bergetar di sekitar posisi setimbangnya.</p>
+          <p>Berdasarkan arah getarnya, gelombang dibedakan menjadi gelombang transversal dan longitudinal. Gelombang transversal memiliki arah getar tegak lurus terhadap arah rambat, seperti gelombang pada tali dan cahaya. Gelombang longitudinal memiliki arah getar sejajar arah rambat, seperti bunyi di udara.</p>
+          <p>Besaran penting pada gelombang meliputi amplitudo, panjang gelombang, frekuensi, periode, cepat rambat, dan fase. Amplitudo menunjukkan simpangan maksimum dan berkaitan dengan energi gelombang. Panjang gelombang adalah jarak antara dua titik sefase, misalnya puncak ke puncak berikutnya. Frekuensi menunjukkan banyaknya getaran tiap detik, sedangkan periode adalah waktu untuk satu getaran.</p>
+          <p class="formula">v = λ f</p>
+          <p class="formula">T = 1/f</p>
+          <p class="formula">Δφ = 2π(Δx/λ)</p>
+          <p><b>Inti konsep:</b> frekuensi makin besar berarti getaran makin sering. Jika cepat rambat tetap, frekuensi yang lebih besar membuat panjang gelombang lebih kecil sehingga puncak-puncak gelombang tampak makin rapat.</p>
+          <p><b>Aplikasi:</b> konsep gelombang digunakan pada komunikasi radio, gelombang laut, seismograf gempa, sinyal Wi-Fi, alat musik, dan teknologi medis. Dalam seismologi, perubahan cepat rambat gelombang dapat membantu ilmuwan memperkirakan struktur lapisan bumi. Dalam komunikasi, informasi dikirim melalui perubahan amplitudo, frekuensi, atau fase gelombang.</p>
+        </div>
+
+        <div id="bunyi" class="tab-content">
+          <h3>Bunyi, Efek Doppler, Layangan, dan Intensitas</h3>
+          <p>Bunyi adalah gelombang longitudinal yang memerlukan medium untuk merambat. Di udara, bunyi merambat melalui rapatan dan renggangan partikel udara. Karena membutuhkan medium, bunyi tidak dapat merambat di ruang hampa.</p>
+          <p>Cepat rambat bunyi bergantung pada sifat medium. Bunyi umumnya merambat lebih cepat pada zat padat daripada cair, dan lebih cepat pada cair daripada gas, karena partikel-partikel medium padat lebih rapat sehingga getaran lebih cepat diteruskan.</p>
+          <p>Efek Doppler terjadi ketika ada gerak relatif antara sumber bunyi dan pengamat. Perubahan ini membuat frekuensi yang terdengar berbeda dari frekuensi asli sumber. Itulah sebabnya sirene ambulans terdengar lebih tinggi saat mendekat dan lebih rendah saat menjauh.</p>
+          <p class="formula">f' = f × (v ± vp)/(v ∓ vs)</p>
+          <p>Layangan bunyi muncul ketika dua bunyi dengan frekuensi hampir sama terdengar bersamaan. Kuat-lemah bunyi terdengar bergantian karena kedua gelombang kadang saling menguatkan dan kadang saling melemahkan.</p>
+          <p class="formula">f_layangan = |f1 - f2|</p>
+          <p>Intensitas bunyi menyatakan energi bunyi yang melewati tiap satuan luas tiap satuan waktu. Karena telinga manusia merespons bunyi secara logaritmik, tingkat kenyaringan sering dinyatakan dalam taraf intensitas bunyi dengan satuan desibel.</p>
+          <p class="formula">TI = 10 log(I/I0)</p>
+          <p><b>Tips Doppler:</b> jika sumber dan pengamat saling mendekat, frekuensi terdengar naik. Jika saling menjauh, frekuensi terdengar turun. Tanda pada rumus harus dipilih berdasarkan apakah gerak membuat jarak sumber-pengamat mengecil atau membesar.</p>
+          <p><b>Aplikasi:</b> efek Doppler digunakan pada radar kecepatan kendaraan, pengukuran aliran darah dengan USG Doppler, pengamatan gerak bintang, dan sensor lalu lintas. Konsep intensitas bunyi digunakan dalam pengaturan kebisingan pabrik, desain ruang konser, pelindung telinga, serta teknologi noise cancelling.</p>
+        </div>
+
+        <div id="dawai" class="tab-content">
+          <h3>Dawai, Pipa Organa, dan Resonansi</h3>
+          <div class="grid">
+            <div class="module-card">
+              <span class="badge">Dawai</span>
+              <p class="formula">fn = n v/2L</p>
+              <p>n = 1, 2, 3, ...</p>
+            </div>
+            <div class="module-card">
+              <span class="badge">Pipa terbuka</span>
+              <p class="formula">fn = n v/2L</p>
+              <p>n = 1, 2, 3, ...</p>
+            </div>
+            <div class="module-card">
+              <span class="badge">Pipa tertutup</span>
+              <p class="formula">fn = n v/4L</p>
+              <p>n = 1, 3, 5, ...</p>
+            </div>
+          </div>
+          <p class="formula">Resonansi pipa tertutup: L = (2n - 1)λ/4</p>
+          <p>Dawai dan pipa organa menghasilkan bunyi karena terbentuk gelombang stasioner. Gelombang stasioner terjadi ketika gelombang datang dan gelombang pantul saling bertumpuk sehingga terbentuk simpul dan perut. Simpul adalah titik yang hampir tidak bergetar, sedangkan perut adalah titik dengan getaran maksimum.</p>
+          <p>Pada dawai yang kedua ujungnya terikat, kedua ujung menjadi simpul. Nada dasar terjadi ketika sepanjang dawai terbentuk setengah panjang gelombang. Harmonik berikutnya muncul ketika jumlah setengah gelombang di sepanjang dawai bertambah.</p>
+          <p>Pipa organa terbuka memiliki perut di kedua ujung karena udara bebas bergetar maksimum di ujung terbuka. Pipa organa tertutup memiliki simpul di ujung tertutup dan perut di ujung terbuka, sehingga hanya harmonik ganjil yang muncul.</p>
+          <p><b>Aplikasi:</b> konsep ini digunakan pada gitar, biola, piano, seruling, klarinet, organ pipa, dan alat musik tiup lainnya. Mengubah panjang dawai atau kolom udara akan mengubah frekuensi nada. Pada gitar, menekan senar di fret membuat panjang dawai efektif lebih pendek sehingga frekuensi nada menjadi lebih tinggi.</p>
+        </div>
+
+        <div id="cahaya" class="tab-content">
+          <h3>Cahaya, Spektrum, Difraksi, Interferensi, dan Polarisasi</h3>
+          <p>Cahaya adalah gelombang elektromagnetik transversal yang dapat merambat tanpa medium. Karena bersifat transversal, cahaya memiliki arah getar medan listrik dan medan magnet yang tegak lurus terhadap arah rambatnya.</p>
+          <p>Cahaya putih sebenarnya tersusun dari berbagai warna dengan panjang gelombang berbeda. Ketika melewati prisma atau tetes air, tiap warna mengalami pembiasan dengan sudut berbeda sehingga cahaya putih dapat terurai menjadi spektrum warna.</p>
+          <div class="grid">
+            <div class="module-card"><b>Dispersi</b><p>Penguraian cahaya putih menjadi spektrum warna karena tiap warna memiliki panjang gelombang dan indeks bias yang berbeda. Fenomena ini tampak pada pelangi, prisma kaca, dan spektrometer.</p></div>
+            <div class="module-card"><b>Difraksi</b><p>Pembelokan atau penyebaran cahaya saat melewati celah sempit atau tepi penghalang. Difraksi paling jelas terlihat ketika ukuran celah sebanding dengan panjang gelombang cahaya.</p></div>
+            <div class="module-card"><b>Interferensi</b><p>Perpaduan dua atau lebih gelombang cahaya yang menghasilkan pola terang dan gelap. Pola terang terjadi saat gelombang sefase saling menguatkan, sedangkan pola gelap terjadi saat gelombang berlawanan fase saling melemahkan.</p></div>
+            <div class="module-card"><b>Polarisasi</b><p>Pembatasan arah getar cahaya pada satu arah tertentu. Fenomena ini membuktikan bahwa cahaya bersifat transversal dan digunakan untuk mengurangi silau.</p></div>
+          </div>
+          <p><b>Aplikasi:</b> dispersi digunakan pada spektroskopi untuk mengenali unsur penyusun bintang atau bahan kimia. Difraksi digunakan pada kisi difraksi dan pembacaan struktur mikroskopis. Interferensi digunakan pada lapisan anti-pantul lensa, interferometer, dan pengukuran ketebalan sangat kecil. Polarisasi digunakan pada kacamata polaroid, layar LCD, fotografi, dan filter kamera.</p>
+        </div>
+
+        <div id="teknologi" class="tab-content">
+          <h3>Penerapan dalam Teknologi</h3>
+          <div class="grid">
+            <div class="module-card"><span class="badge">USG</span><p>Memanfaatkan gelombang ultrasonik yang dipantulkan oleh jaringan tubuh. Pantulan ini diolah menjadi citra sehingga dokter dapat mengamati janin, organ, atau aliran darah tanpa pembedahan.</p></div>
+            <div class="module-card"><span class="badge">Sonar</span><p>Mengirim gelombang bunyi ke dalam air lalu menghitung waktu pantulnya. Prinsip ini digunakan untuk mengukur kedalaman laut, menemukan ikan, dan mendeteksi benda bawah air.</p></div>
+            <div class="module-card"><span class="badge">Radar</span><p>Memanfaatkan gelombang elektromagnetik dan efek Doppler untuk mendeteksi posisi serta kecepatan objek, misalnya pesawat, kendaraan, dan awan hujan.</p></div>
+            <div class="module-card"><span class="badge">Serat Optik</span><p>Mengirim informasi menggunakan pulsa cahaya yang merambat melalui pemantulan internal total. Teknologi ini dipakai pada internet cepat, komunikasi jarak jauh, dan alat endoskopi.</p></div>
+            <div class="module-card"><span class="badge">Kacamata Polaroid</span><p>Mengurangi silau dengan menyaring arah getar cahaya tertentu. Kacamata ini berguna saat berkendara, memancing, atau berada di permukaan air yang memantulkan cahaya kuat.</p></div>
+            <div class="module-card"><span class="badge">Noise Cancelling</span><p>Memanfaatkan interferensi destruktif bunyi. Headphone menghasilkan gelombang bunyi berfase berlawanan dengan kebisingan luar sehingga bunyi gangguan berkurang.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="simulasi">
+        <div class="section-title">
+          <h2>🧪 Laboratorium Simulasi</h2>
+          <button class="btn" onclick="markDone('simulasi')">Tandai Simulasi Selesai</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" onclick="openSim(event,'simWave')">Gelombang</button>
+          <button class="tab" onclick="openSim(event,'simDoppler')">Doppler</button>
+          <button class="tab" onclick="openSim(event,'simPipe')">Pipa Organa</button>
+          <button class="tab" onclick="openSim(event,'simLight')">Cahaya</button>
+        </div>
+
+        <div id="simWave" class="tab-content active sim-panel">
+          <canvas id="waveCanvas" width="1000" height="320"></canvas>
+          <div class="grid">
+            <div><label>Amplitudo: <span id="ampVal">50</span></label><input type="range" id="amplitude" min="10" max="120" value="50"></div>
+            <div><label>Frekuensi: <span id="freqVal">2</span> Hz</label><input type="range" id="frequency" min="1" max="10" value="2"></div>
+            <div><label>Panjang Gelombang: <span id="lambdaVal">220</span> px</label><input type="range" id="lambda" min="80" max="420" value="220"></div>
+          </div>
+          <p id="waveInfo" class="formula"></p>
+        </div>
+
+        <div id="simDoppler" class="tab-content sim-panel">
+          <canvas id="dopplerCanvas" width="1000" height="320"></canvas>
+          <div class="grid">
+            <div><label>Kecepatan sumber: <span id="sourceSpeedVal">2</span></label><input type="range" id="sourceSpeed" min="0" max="8" value="2"></div>
+            <div><label>Frekuensi sumber: <span id="sourceFreqVal">5</span></label><input type="range" id="sourceFreq" min="2" max="12" value="5"></div>
+          </div>
+          <p class="formula">Amati: gelombang lebih rapat di depan sumber bergerak, sehingga frekuensi terdengar lebih tinggi.</p>
+        </div>
+
+        <div id="simPipe" class="tab-content sim-panel">
+          <canvas id="pipeCanvas" width="1000" height="320"></canvas>
+          <div class="grid">
+            <div><label>Jenis pipa</label><select id="pipeType"><option value="open">Terbuka</option><option value="closed">Tertutup</option></select></div>
+            <div><label>Harmonik / Resonansi: <span id="harmonicVal">1</span></label><input type="range" id="harmonic" min="1" max="5" value="1"></div>
+            <div><label>Panjang pipa L: <span id="pipeLengthVal">1.00</span> m</label><input type="range" id="pipeLength" min="50" max="200" value="100"></div>
+          </div>
+          <p id="pipeInfo" class="formula"></p>
+        </div>
+
+        <div id="simLight" class="tab-content sim-panel">
+          <canvas id="lightCanvas" width="1000" height="320"></canvas>
+          <div class="grid">
+            <div><label>Mode cahaya</label><select id="lightMode"><option value="spectrum">Spektrum Prisma</option><option value="interference">Interferensi Dua Celah</option><option value="polarization">Polarisasi</option></select></div>
+            <div><label>Sudut filter polarisasi: <span id="polarVal">45</span>°</label><input type="range" id="polarAngle" min="0" max="90" value="45"></div>
+          </div>
+          <p id="lightInfo" class="formula"></p>
+        </div>
+      </section>
+
+      <section id="misi">
+        <div class="section-title">
+          <h2>🚀 Misi Eksperimen</h2>
+          <button class="btn" onclick="markDone('misi')">Tandai Misi Selesai</button>
+        </div>
+        <div class="grid">
+          <div class="module-card mission">
+            <h3>Misi 1: Gelombang Rapat</h3>
+            <p>Naikkan frekuensi pada simulasi gelombang. Apa yang terjadi pada jarak antar puncak?</p>
+            <details><summary>Petunjuk jawaban</summary><p>Puncak tampak lebih sering muncul. Pada hubungan v = λf, jika cepat rambat tetap dan f naik, λ cenderung mengecil.</p></details>
+          </div>
+          <div class="module-card mission">
+            <h3>Misi 2: Sirene Ambulans</h3>
+            <p>Perhatikan simulasi Doppler. Mengapa bunyi sirene berubah ketika ambulans mendekat dan menjauh?</p>
+            <details><summary>Petunjuk jawaban</summary><p>Karena frekuensi gelombang yang diterima pengamat berubah akibat gerak relatif sumber dan pengamat.</p></details>
+          </div>
+          <div class="module-card mission">
+            <h3>Misi 3: Resonansi</h3>
+            <p>Bandingkan pipa terbuka dan tertutup. Mengapa pola harmoniknya berbeda?</p>
+            <details><summary>Petunjuk jawaban</summary><p>Pipa terbuka memiliki perut di kedua ujung. Pipa tertutup memiliki simpul di ujung tertutup dan perut di ujung terbuka.</p></details>
+          </div>
+          <div class="module-card mission">
+            <h3>Misi 4: Cahaya</h3>
+            <p>Aktifkan mode spektrum, interferensi, dan polarisasi. Tuliskan perbedaan fenomenanya.</p>
+            <details><summary>Petunjuk jawaban</summary><p>Spektrum berkaitan dengan dispersi, interferensi dengan pola terang-gelap, polarisasi dengan arah getar cahaya.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section id="latihan">
+        <div class="section-title">
+          <h2>📝 Latihan Soal dan Pembahasan</h2>
+          <button class="btn" onclick="markDone('latihan')">Tandai Latihan Selesai</button>
+        </div>
+
+        <details><summary>1. Gelombang memiliki λ = 2 m dan f = 170 Hz. Tentukan cepat rambatnya.</summary><p class="formula">v = λf = 2 × 170 = 340 m/s</p></details>
+        <details><summary>2. Dua garpu tala 440 Hz dan 444 Hz dibunyikan bersama. Berapa layangan tiap detik?</summary><p class="formula">f_layangan = |444 - 440| = 4 Hz</p></details>
+        <details><summary>3. Pipa organa terbuka panjang 0,5 m. Jika v = 340 m/s, tentukan nada dasar.</summary><p class="formula">f1 = v/2L = 340/(2 × 0,5) = 340 Hz</p></details>
+        <details><summary>4. Pipa organa tertutup panjang 0,25 m. Jika v = 340 m/s, tentukan nada dasar.</summary><p class="formula">f1 = v/4L = 340/(4 × 0,25) = 340 Hz</p></details>
+        <details><summary>5. Intensitas bunyi 10⁻⁶ W/m². Tentukan taraf intensitasnya.</summary><p class="formula">TI = 10 log(10⁻⁶/10⁻¹²) = 60 dB</p></details>
+        <details><summary>6. Mengapa cahaya putih dapat menjadi warna pelangi?</summary><p>Karena cahaya putih mengalami dispersi. Tiap warna memiliki panjang gelombang berbeda sehingga dibiaskan dengan sudut berbeda.</p></details>
+      </section>
+
+      <section id="kuis">
+        <div class="section-title">
+          <h2>🏆 Kuis Akhir</h2>
+          <div class="toolbar">
+            <button class="btn orange" onclick="checkQuiz()">Kirim Jawaban</button>
+            <button class="btn" onclick="resetQuiz()">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div id="quizBox"></div>
+        <div class="stat-card">
+          <h3 id="scoreText">Skor: 0/100</h3>
+          <p id="scoreFeedback">Jawab semua soal lalu klik Kirim Jawaban.</p>
+        </div>
+      </section>
+
+      <section id="sertifikat">
+        <div class="section-title">
+          <h2>🎓 Sertifikat Mini</h2>
+          <div class="toolbar">
+            <input type="text" id="studentName" placeholder="Nama siswa" style="max-width:260px;">
+            <button class="btn green" onclick="generateCertificate()">Buat Sertifikat</button>
+            <button class="btn" onclick="window.print()">Cetak / Simpan PDF</button>
+          </div>
+        </div>
+        <div id="certificate" class="certificate">
+          <h2>Sertifikat Penyelesaian</h2>
+          <p>Diberikan kepada</p>
+          <h1 id="certName">Nama Siswa</h1>
+          <p>atas partisipasi dalam pembelajaran interaktif</p>
+          <h3>Gelombang, Bunyi, dan Cahaya</h3>
+          <p id="certScore">Skor kuis: -</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const progressItems = ['orientasi','tujuan','modul','simulasi','misi','latihan','kuis'];
+    const done = JSON.parse(localStorage.getItem('lmsProgress') || '{}');
+    let lastScore = Number(localStorage.getItem('lastScore') || 0);
+
+    function saveProgress() {
+      localStorage.setItem('lmsProgress', JSON.stringify(done));
+      localStorage.setItem('lastScore', String(lastScore));
+      updateProgress();
+    }
+
+    function markDone(key) {
+      done[key] = true;
+      saveProgress();
+      showToast('Bagus! Progress belajar berhasil diperbarui.');
+    }
+
+    function updateProgress() {
+      const total = progressItems.length;
+      const complete = progressItems.filter(k => done[k]).length;
+      const percent = Math.round((complete / total) * 100);
+      document.getElementById('progressFill').style.width = percent + '%';
+      document.getElementById('progressText').textContent = percent + '%';
+      document.getElementById('scoreMini').textContent = lastScore;
+    }
+
+    function resetProgress() {
+      localStorage.removeItem('lmsProgress');
+      localStorage.removeItem('lastScore');
+      for (const key of progressItems) delete done[key];
+      lastScore = 0;
+      updateProgress();
+      showToast('Progress telah direset.');
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark') ? '1' : '0');
+    }
+
+    if (localStorage.getItem('darkMode') === '1') document.body.classList.add('dark');
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function openTab(evt, id) {
+      document.querySelectorAll('#modul .tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('#modul .tab-content').forEach(c => c.classList.remove('active'));
+      evt.currentTarget.classList.add('active');
+      document.getElementById(id).classList.add('active');
+    }
+
+    function openSim(evt, id) {
+      document.querySelectorAll('#simulasi .tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('#simulasi .sim-panel').forEach(c => c.classList.remove('active'));
+      evt.currentTarget.classList.add('active');
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Simulasi gelombang
+    const waveCanvas = document.getElementById('waveCanvas');
+    const waveCtx = waveCanvas.getContext('2d');
+    const amplitude = document.getElementById('amplitude');
+    const frequency = document.getElementById('frequency');
+    const lambda = document.getElementById('lambda');
+    let t = 0;
+
+    function drawWave() {
+      const A = Number(amplitude.value);
+      const f = Number(frequency.value);
+      const l = Number(lambda.value);
+      document.getElementById('ampVal').textContent = A;
+      document.getElementById('freqVal').textContent = f;
+      document.getElementById('lambdaVal').textContent = l;
+      document.getElementById('waveInfo').textContent = `v = λ × f = ${l} × ${f} = ${l*f} satuan simulasi/detik`;
+
+      waveCtx.clearRect(0,0,waveCanvas.width,waveCanvas.height);
+      waveCtx.strokeStyle = '#334155';
+      waveCtx.lineWidth = 2;
+      waveCtx.beginPath();
+      waveCtx.moveTo(0, waveCanvas.height/2);
+      waveCtx.lineTo(waveCanvas.width, waveCanvas.height/2);
+      waveCtx.stroke();
+
+      waveCtx.strokeStyle = '#38bdf8';
+      waveCtx.lineWidth = 4;
+      waveCtx.beginPath();
+      for (let x=0; x<waveCanvas.width; x++) {
+        const y = waveCanvas.height/2 + A * Math.sin((2*Math.PI/l)*x - t*f);
+        if (x===0) waveCtx.moveTo(x,y); else waveCtx.lineTo(x,y);
+      }
+      waveCtx.stroke();
+
+      waveCtx.fillStyle = '#f97316';
+      for (let x=100; x<waveCanvas.width; x+=l) {
+        const y = waveCanvas.height/2 + A * Math.sin((2*Math.PI/l)*x - t*f);
+        waveCtx.beginPath(); waveCtx.arc(x,y,6,0,Math.PI*2); waveCtx.fill();
+      }
+      t += 0.035;
+      requestAnimationFrame(drawWave);
+    }
+
+    // Simulasi Doppler
+    const dopplerCanvas = document.getElementById('dopplerCanvas');
+    const dctx = dopplerCanvas.getContext('2d');
+    let dt = 0;
+    function drawDoppler() {
+      const speed = Number(document.getElementById('sourceSpeed').value);
+      const freq = Number(document.getElementById('sourceFreq').value);
+      document.getElementById('sourceSpeedVal').textContent = speed;
+      document.getElementById('sourceFreqVal').textContent = freq;
+      dctx.clearRect(0,0,dopplerCanvas.width,dopplerCanvas.height);
+      const sx = 180 + ((dt*speed*18) % 650);
+      const sy = dopplerCanvas.height/2;
+      dctx.strokeStyle = '#38bdf8';
+      dctx.lineWidth = 2;
+      for (let r=20; r<520; r+=36/freq*5) {
+        dctx.beginPath();
+        dctx.arc(sx - speed*r*0.13, sy, r, 0, Math.PI*2);
+        dctx.stroke();
+      }
+      dctx.fillStyle = '#f97316';
+      dctx.beginPath(); dctx.arc(sx,sy,18,0,Math.PI*2); dctx.fill();
+      dctx.fillStyle = 'white';
+      dctx.font = 'bold 18px Arial';
+      dctx.fillText('Sumber bunyi bergerak →', sx-85, sy-32);
+      dt += 0.03;
+      requestAnimationFrame(drawDoppler);
+    }
+
+    // Simulasi pipa
+    const pipeCanvas = document.getElementById('pipeCanvas');
+    const pctx = pipeCanvas.getContext('2d');
+    function drawPipe() {
+      const type = document.getElementById('pipeType').value;
+      const n = Number(document.getElementById('harmonic').value);
+      const L = Number(document.getElementById('pipeLength').value)/100;
+      document.getElementById('harmonicVal').textContent = n;
+      document.getElementById('pipeLengthVal').textContent = L.toFixed(2);
+      pctx.clearRect(0,0,pipeCanvas.width,pipeCanvas.height);
+
+      const x0 = 130, x1 = 850, y = 160;
+      pctx.strokeStyle = '#94a3b8'; pctx.lineWidth = 18; pctx.lineCap = 'round';
+      pctx.beginPath(); pctx.moveTo(x0,y); pctx.lineTo(x1,y); pctx.stroke();
+      if (type === 'closed') {
+        pctx.strokeStyle = '#f97316'; pctx.lineWidth = 12;
+        pctx.beginPath(); pctx.moveTo(x0,y-70); pctx.lineTo(x0,y+70); pctx.stroke();
+      }
+
+      pctx.strokeStyle = '#38bdf8'; pctx.lineWidth = 4; pctx.beginPath();
+      const length = x1-x0;
+      for (let i=0; i<=length; i++) {
+        const x = x0+i;
+        let yy;
+        if (type === 'open') yy = y + 55*Math.sin(n*Math.PI*i/length);
+        else yy = y + 55*Math.sin((2*n-1)*Math.PI*i/(2*length));
+        if (i===0) pctx.moveTo(x,yy); else pctx.lineTo(x,yy);
+      }
+      pctx.stroke();
+
+      const v = 340;
+      let f;
+      if (type === 'open') f = n*v/(2*L);
+      else f = (2*n-1)*v/(4*L);
+      document.getElementById('pipeInfo').textContent = `${type === 'open' ? 'Pipa terbuka' : 'Pipa tertutup'}: frekuensi ≈ ${f.toFixed(2)} Hz`;
+      requestAnimationFrame(drawPipe);
+    }
+
+    // Simulasi cahaya
+    const lightCanvas = document.getElementById('lightCanvas');
+    const lctx = lightCanvas.getContext('2d');
+    function drawLight() {
+      const mode = document.getElementById('lightMode').value;
+      const angle = Number(document.getElementById('polarAngle').value);
+      document.getElementById('polarVal').textContent = angle;
+      lctx.clearRect(0,0,lightCanvas.width,lightCanvas.height);
+      lctx.fillStyle = '#020617'; lctx.fillRect(0,0,lightCanvas.width,lightCanvas.height);
+
+      if (mode === 'spectrum') {
+        lctx.strokeStyle = 'white'; lctx.lineWidth = 5;
+        lctx.beginPath(); lctx.moveTo(80,160); lctx.lineTo(370,160); lctx.stroke();
+        lctx.fillStyle = 'rgba(255,255,255,0.2)';
+        lctx.beginPath(); lctx.moveTo(400,85); lctx.lineTo(500,160); lctx.lineTo(400,235); lctx.closePath(); lctx.fill();
+        const colors = ['red','orange','yellow','lime','cyan','blue','violet'];
+        colors.forEach((c,i)=>{
+          lctx.strokeStyle = c; lctx.lineWidth = 4;
+          lctx.beginPath(); lctx.moveTo(500,160); lctx.lineTo(880,90+i*24); lctx.stroke();
+        });
+        document.getElementById('lightInfo').textContent = 'Dispersi: cahaya putih terurai menjadi spektrum warna.';
+      }
+
+      if (mode === 'interference') {
+        for (let x=0; x<lightCanvas.width; x++) {
+          const bright = Math.floor(120 + 120*Math.cos(x/23));
+          lctx.fillStyle = `rgb(${bright}, ${bright}, ${Math.min(255, bright+40)})`;
+          lctx.fillRect(x, 70, 1, 180);
+        }
+        lctx.fillStyle = '#020617';
+        lctx.fillRect(170,60,16,200); lctx.fillRect(170,118,16,24); lctx.fillRect(170,178,16,24);
+        document.getElementById('lightInfo').textContent = 'Interferensi: pola terang-gelap terjadi karena penguatan dan pelemahan gelombang.';
+      }
+
+      if (mode === 'polarization') {
+        const intensity = Math.cos(angle*Math.PI/180)**2;
+        lctx.strokeStyle = '#38bdf8'; lctx.lineWidth = 3;
+        for (let y=70; y<=250; y+=18) {
+          lctx.beginPath(); lctx.moveTo(80,y); lctx.lineTo(430,y+Math.sin(y)*8); lctx.stroke();
+        }
+        lctx.save();
+        lctx.translate(520,160); lctx.rotate(angle*Math.PI/180);
+        lctx.strokeStyle = '#f97316'; lctx.lineWidth = 5;
+        for (let x=-70; x<=70; x+=18) { lctx.beginPath(); lctx.moveTo(x,-85); lctx.lineTo(x,85); lctx.stroke(); }
+        lctx.restore();
+        lctx.fillStyle = `rgba(56,189,248,${Math.max(0.12,intensity)})`;
+        lctx.fillRect(650,85,230,150);
+        document.getElementById('lightInfo').textContent = `Polarisasi: intensitas setelah filter ≈ cos²(${angle}°) = ${intensity.toFixed(2)}`;
+      }
+      requestAnimationFrame(drawLight);
+    }
+
+    // Kuis
+    const questions = [
+      {q:'Rumus cepat rambat gelombang adalah ...', options:['v = λf','v = λ/f','v = f/λ','v = m/a'], answer:0, explain:'Cepat rambat gelombang adalah hasil kali panjang gelombang dan frekuensi.'},
+      {q:'Gelombang bunyi termasuk gelombang ...', options:['transversal','longitudinal','elektromagnetik','diam'], answer:1, explain:'Bunyi merambat sebagai rapatan dan renggangan.'},
+      {q:'Jika sumber bunyi mendekati pengamat, frekuensi terdengar ...', options:['lebih rendah','tetap','lebih tinggi','nol'], answer:2, explain:'Pada efek Doppler, gerak saling mendekat membuat frekuensi terdengar naik.'},
+      {q:'Layangan dari 450 Hz dan 446 Hz adalah ...', options:['2 Hz','4 Hz','8 Hz','896 Hz'], answer:1, explain:'f layangan = |450 - 446| = 4 Hz.'},
+      {q:'Cahaya putih terurai menjadi warna-warna karena ...', options:['polarisasi','dispersi','pemanasan','resonansi'], answer:1, explain:'Dispersi terjadi karena tiap warna dibiaskan berbeda.'},
+      {q:'Pola terang dan gelap pada percobaan dua celah menunjukkan ...', options:['interferensi','evaporasi','konduksi','gravitasi'], answer:0, explain:'Interferensi adalah perpaduan gelombang yang saling menguatkan atau melemahkan.'},
+      {q:'Polarisasi hanya terjadi pada gelombang ...', options:['longitudinal','transversal','bunyi di udara','mekanik saja'], answer:1, explain:'Polarisasi berkaitan dengan arah getar gelombang transversal.'},
+      {q:'Teknologi USG menggunakan gelombang ...', options:['inframerah','ultrasonik','radio FM','sinar gamma'], answer:1, explain:'USG memanfaatkan gelombang bunyi berfrekuensi sangat tinggi.'}
+    ];
+
+    function renderQuiz() {
+      const box = document.getElementById('quizBox');
+      box.innerHTML = questions.map((item,i)=>`
+        <div class="quiz-card">
+          <h3>${i+1}. ${item.q}</h3>
+          ${item.options.map((op,j)=>`
+            <label class="option"><input type="radio" name="q${i}" value="${j}"> ${op}</label>
+          `).join('')}
+          <p id="explain${i}" class="feedback"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkQuiz() {
+      let score = 0;
+      questions.forEach((item,i)=>{
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const explain = document.getElementById(`explain${i}`);
+        if (chosen && Number(chosen.value) === item.answer) {
+          score++;
+          explain.innerHTML = `<span class="correct">Benar.</span> ${item.explain}`;
+        } else {
+          explain.innerHTML = `<span class="wrong">Belum tepat.</span> ${item.explain}`;
+        }
+      });
+      lastScore = Math.round(score/questions.length*100);
+      document.getElementById('scoreText').textContent = `Skor: ${lastScore}/100`;
+      document.getElementById('scoreFeedback').textContent = lastScore >= 75 ? 'Hebat! Kamu sudah menguasai konsep utama.' : 'Terus berlatih. Buka kembali modul dan pembahasan soal.';
+      if (lastScore >= 75) markDone('kuis'); else saveProgress();
+      showToast(`Skor kuis kamu: ${lastScore}/100`);
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('#quizBox input').forEach(i => i.checked = false);
+      questions.forEach((_,i)=> document.getElementById(`explain${i}`).textContent = '');
+      document.getElementById('scoreText').textContent = 'Skor: 0/100';
+      document.getElementById('scoreFeedback').textContent = 'Jawab semua soal lalu klik Kirim Jawaban.';
+    }
+
+    function generateCertificate() {
+      const name = document.getElementById('studentName').value.trim() || 'Nama Siswa';
+      document.getElementById('certName').textContent = name;
+      document.getElementById('certScore').textContent = `Skor kuis: ${lastScore}/100`;
+      showToast('Sertifikat siap dicetak atau disimpan sebagai PDF.');
+    }
+
+    renderQuiz();
+    updateProgress();
+    drawWave();
+    drawDoppler();
+    drawPipe();
+    drawLight();
+  </script>
+</body>
+</html>
